@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thông báo">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<title>Thông báo</title>
+<style>
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         font-family: -apple-system, sans-serif; background: linear-gradient(160deg, #ff6fa5, #7b4dff); color: #fff; }
+  button { padding: 18px 36px; font-size: 20px; font-weight: 700; border: 0; border-radius: 16px; background: #fff; color: #7b4dff; }
+  p { margin-top: 16px; opacity: .85; text-align: center; padding: 0 24px; }
+</style>
+</head>
+<body>
+  <button id="btn">🔔 Gửi thông báo</button>
+  <p id="msg"></p>
+<script>
+  navigator.serviceWorker.register("sw.js");
+  const msg = document.getElementById("msg");
+
+  document.getElementById("btn").onclick = async () => {
+    if (!("Notification" in window)) {
+      msg.textContent = "Hãy Thêm vào MH chính rồi mở từ màn hình chính.";
+      return;
+    }
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") {
+      msg.textContent = "Bạn chưa cho phép thông báo.";
+      return;
+    }
+    const reg = await navigator.serviceWorker.ready;
+    await reg.showNotification("🎂 Chúc mừng sinh nhật!", { body: "Đây là thông báo từ app của bạn 🎉", icon: "icon.png" });
+    msg.textContent = "Đã gửi ✅";
+  };
+</script>
+</body>
+</html>
