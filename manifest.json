@@ -1,6 +1,6 @@
 {
-  "name": "Riêng Tôi",
-  "short_name": "Riêng Tôi",
+  "name": "Trợ Lý Nhỏ",
+  "short_name": "Trợ Lý Nhỏ",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#1e1b4b",
