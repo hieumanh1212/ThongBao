@@ -1,6 +1,6 @@
 {
-  "name": "Trợ Lý Nhỏ",
-  "short_name": "Trợ Lý Nhỏ",
+  "name": "Trợ Lý",
+  "short_name": "Trợ Lý",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#1e1b4b",
