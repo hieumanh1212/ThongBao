@@ -1,9 +1,9 @@
 {
-  "name": "Thông báo",
-  "short_name": "Thông báo",
+  "name": "Riêng Tôi",
+  "short_name": "Riêng Tôi",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#7b4dff",
-  "theme_color": "#7b4dff",
+  "background_color": "#1e1b4b",
+  "theme_color": "#1e1b4b",
   "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png" }]
 }

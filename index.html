@@ -4,23 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Thông báo">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="manifest" href="manifest.json">
-<title>Thông báo</title>
+<meta name="apple-mobile-web-app-title" content="Riêng Tôi">
+<link rel="apple-touch-icon" href="icon.png?v=2">
+<link rel="manifest" href="manifest.json?v=2">
+<title>Riêng Tôi</title>
 <style>
   body { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-         font-family: -apple-system, sans-serif; background: linear-gradient(160deg, #ff6fa5, #7b4dff); color: #fff; }
-  button { padding: 18px 36px; font-size: 20px; font-weight: 700; border: 0; border-radius: 16px; background: #fff; color: #7b4dff; }
-  p { margin-top: 16px; opacity: .85; text-align: center; padding: 0 24px; }
+         font-family: -apple-system, sans-serif; background: linear-gradient(160deg, #1e1b4b, #7c3aed); color: #fff; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .sub { opacity: .7; margin: 0 0 32px; }
+  button { padding: 18px 36px; font-size: 20px; font-weight: 700; border: 0; border-radius: 16px; background: #fde68a; color: #1e1b4b; }
+  #msg { margin-top: 16px; opacity: .85; text-align: center; padding: 0 24px; }
 </style>
 </head>
 <body>
-  <button id="btn">🔔 Gửi thông báo</button>
+  <h1>🔔 Riêng Tôi</h1>
+  <p class="sub">App cá nhân – làm cho riêng mình</p>
+  <button id="btn">Gửi thông báo</button>
   <p id="msg"></p>
 <script>
   navigator.serviceWorker.register("sw.js");
   const msg = document.getElementById("msg");
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  const NOTIFICATIONS = [
+    { title: "🎂 Chúc mừng sinh nhật!", body: "Tuổi mới thật nhiều sức khỏe, niềm vui và thi thật tốt nhé! 🎉" },
+    { title: "📝 Ca 1 · 7:00–9:00", body: "Hôm nay bạn có lịch thi lúc 7:00–9:00" },
+    { title: "📝 Ca 2 · 9:30–11:30", body: "Hôm nay bạn có lịch thi lúc 9:30–11:30" },
+    { title: "📝 Ca 3 · 13:00–15:00", body: "Hôm nay bạn có lịch thi lúc 13:00–15:00" },
+    { title: "📝 Ca 4 · 15:30–17:30", body: "Hôm nay bạn có lịch thi lúc 15:30–17:30" },
+  ];
+
+  async function sendAll() {
+    const reg = await navigator.serviceWorker.ready;
+    for (const [i, n] of NOTIFICATIONS.entries()) {
+      await reg.showNotification(n.title, { body: n.body, icon: "icon.png", tag: `tb-${i}` });
+      await sleep(1500);
+    }
+  }
 
   document.getElementById("btn").onclick = async () => {
     if (!("Notification" in window)) {
@@ -32,9 +53,9 @@
       msg.textContent = "Bạn chưa cho phép thông báo.";
       return;
     }
-    const reg = await navigator.serviceWorker.ready;
-    await reg.showNotification("🎂 Chúc mừng sinh nhật!", { body: "Đây là thông báo từ app của bạn 🎉", icon: "icon.png" });
-    msg.textContent = "Đã gửi ✅";
+    msg.textContent = "Đang gửi…";
+    await sendAll();
+    msg.textContent = "Đã gửi 5 thông báo ✅";
   };
 </script>
 </body>
